@@ -693,7 +693,7 @@ export default {
     };
   },
 };
-</script>Little
+</script>
 
 <style scoped>
 /* ===== Bookmark UX additions ===== */
