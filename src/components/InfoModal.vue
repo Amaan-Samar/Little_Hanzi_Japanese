@@ -266,41 +266,29 @@ const authorAvatarFailed = ref(false)
 
 const resources = [
   {
-    name: 'Jisho.org',
-    icon: '📖',
-    url: 'https://jisho.org/',
-    description: 'The most popular free Japanese-English dictionary with kanji lookup, example sentences, and romaji search.'
+    name: 'reuters-jp',
+    icon: 'https://www.reuters.com/favicon.ico',
+    url: 'https://www.reuters.com/jp/world/japan/',
+    description: 'Japanese version of reuters'
   },
   {
-    name: 'Kanshudo',
-    icon: '🎓',
-    url: 'https://www.kanshudo.com/',
-    description: 'Comprehensive Japanese learning platform with kanji mnemonics, grammar guides, and reading practice.'
+    name: 'NHK news',
+    icon: 'https://news.web.nhk/favicon.png',
+    url: 'https://news.web.nhk/newsweb/pl/news-nwa-latest-nationwide',
+    description: 'tt is regular news site from japan. meant for japan domestice use only, video content is restricted ofr outside japan.'
   },
   {
-    name: "Tae Kim's Guide to Japanese Grammar",
-    icon: '📝',
-    url: 'https://guidetojapanese.org/learn/',
-    description: 'Free, well-structured grammar guide from beginner to intermediate, with clear explanations.'
+    name: 'Yahoo japan',
+    icon: 'https://search.yahoo.co.jp/favicon.ico',
+    url: 'https://news.yahoo.co.jp/categories/it',
+    description: 'Yahoo Japan portal, which aggregate articles from various media outlets, and is free to browse.'
   },
   {
     name: 'Aozora Bunko',
-    icon: '📚',
+    icon: 'https://www.aozora.gr.jp/favicon.ico',
     url: 'https://www.aozora.gr.jp/',
     description: 'Free digital library of public-domain Japanese literature — ideal for reading practice with your app.'
   },
-  {
-    name: 'WaniKani',
-    icon: '🈴',
-    url: 'https://www.wanikani.com/',
-    description: 'Spaced-repetition kanji learning system (free for first 3 levels).'
-  },
-  {
-    name: 'NHK Easy News',
-    icon: '📰',
-    url: 'https://www3.nhk.or.jp/news/easy/',
-    description: 'Daily news rewritten in simple Japanese with furigana, perfect for intermediate readers.'
-  }
 ]
 
 const siblingApps = ref([
