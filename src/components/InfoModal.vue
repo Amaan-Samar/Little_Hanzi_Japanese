@@ -79,8 +79,17 @@
                   class="group block p-4 bg-white border border-black/5 rounded-xl hover:border-pink-200 hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <div class="flex items-start gap-3">
-                    <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-pink-50 flex items-center justify-center group-hover:bg-pink-100 transition-colors duration-200">
-                      <span class="text-lg">{{ resource.icon }}</span>
+                    <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-pink-50 flex items-center justify-center overflow-hidden group-hover:bg-pink-100 transition-colors duration-200">
+                      <img
+                        v-if="!failedIcons[resource.name]"
+                        :src="resource.icon"
+                        :alt="resource.name"
+                        class="w-6 h-6 object-contain"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        @error="failedIcons[resource.name] = true"
+                      />
+                      <span v-else class="text-lg">{{ resource.fallbackIcon }}</span>
                     </div>
                     <div class="flex-1 min-w-0">
                       <h4 class="text-sm font-semibold text-gray-800 group-hover:text-pink-700 transition-colors duration-200">
@@ -249,10 +258,14 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const activeTab = ref('learn')   // 'learn' | 'apps'
+const failedIcons = ref({})
 
 // Reset to "Learn" tab each time the modal opens
 watch(() => props.isOpen, (open) => {
-  if (open) activeTab.value = 'learn'
+  if (open) {
+    activeTab.value = 'learn'
+    failedIcons.value = {}
+  }
 })
 
 // Author info — edit these three fields to match your profile
@@ -268,24 +281,28 @@ const resources = [
   {
     name: 'reuters-jp',
     icon: 'https://www.reuters.com/favicon.ico',
+    fallbackIcon: '📰',
     url: 'https://www.reuters.com/jp/world/japan/',
     description: 'Japanese version of reuters'
   },
   {
     name: 'NHK news',
     icon: 'https://news.web.nhk/favicon.png',
+    fallbackIcon: '🗾',
     url: 'https://news.web.nhk/newsweb/pl/news-nwa-latest-nationwide',
     description: 'tt is regular news site from japan. meant for japan domestice use only, video content is restricted ofr outside japan.'
   },
   {
     name: 'Yahoo japan',
     icon: 'https://search.yahoo.co.jp/favicon.ico',
+    fallbackIcon: '🔎',
     url: 'https://news.yahoo.co.jp/categories/it',
     description: 'Yahoo Japan portal, which aggregate articles from various media outlets, and is free to browse.'
   },
   {
     name: 'Aozora Bunko',
     icon: 'https://www.aozora.gr.jp/favicon.ico',
+    fallbackIcon: '📚',
     url: 'https://www.aozora.gr.jp/',
     description: 'Free digital library of public-domain Japanese literature — ideal for reading practice with your app.'
   },
